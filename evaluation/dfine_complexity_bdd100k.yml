@@ -1,0 +1,5 @@
+__include__:
+  - D:/Projects/DriveDet/3rdparty/third_party/D-FINE/configs/dfine/dfine_hgnetv2_l_coco.yml
+
+num_classes: 2
+remap_mscoco_category: false

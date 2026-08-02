@@ -1,0 +1,6 @@
+path: D:/Projects/DriveDet/data/kitti
+train: images/train
+val: images/train
+test: images/test
+nc: 2
+names: [vehicle, pedestrian]

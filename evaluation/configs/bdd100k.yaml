@@ -1,0 +1,6 @@
+path: D:/Projects/DriveDet/data/bdd100k
+train: images/train
+val: images/val
+test: images/test
+nc: 2
+names: [vehicle, pedestrian]

@@ -1,0 +1,263 @@
+{
+  "train": {
+    "summary": {
+      "model": "train",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\train\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590230,
+      "trainable_params": 0,
+      "weight_size_mb": 5.195086479187012,
+      "flops_g": null,
+      "precision": 0.6420021356794532,
+      "recall": 0.4170794634473367,
+      "map50": 0.4620781233624979,
+      "map50_95": 0.26497306915365837,
+      "fitness": 0.2846835745745423,
+      "speed_preprocess_ms": 0.16016483306884766,
+      "speed_inference_ms": 3.1129932403564453,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 2.6195764541625977,
+      "benchmark_images": 50,
+      "latency_ms": 15.447502000024542,
+      "fps": 64.73538569526718
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.36955472372846315,
+      "pedestrian": 0.16039141457885359
+    }
+  },
+  "Constraint": {
+    "summary": {
+      "model": "Constraint",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\Constraint\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590230,
+      "trainable_params": 0,
+      "weight_size_mb": 5.195208549499512,
+      "flops_g": null,
+      "precision": 0.7507812655306461,
+      "recall": 0.3762626262626263,
+      "map50": 0.46512375717704496,
+      "map50_95": 0.26623131515035475,
+      "fitness": 0.2861205593530238,
+      "speed_preprocess_ms": 0.11995315551757812,
+      "speed_inference_ms": 1.1683082580566406,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.534815788269043,
+      "benchmark_images": 50,
+      "latency_ms": 14.60546999995131,
+      "fps": 68.46749882087558
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.37698100876494495,
+      "pedestrian": 0.1554816215357646
+    }
+  },
+  "finetune": {
+    "summary": {
+      "model": "finetune",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\finetune\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590230,
+      "trainable_params": 0,
+      "weight_size_mb": 10.241945266723633,
+      "flops_g": null,
+      "precision": 0.7042456807970829,
+      "recall": 0.3843700159489633,
+      "map50": 0.4562154007715219,
+      "map50_95": 0.2550657126172171,
+      "fitness": 0.2751806814326476,
+      "speed_preprocess_ms": 0.10295391082763672,
+      "speed_inference_ms": 1.1548805236816406,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.4799461364746094,
+      "benchmark_images": 50,
+      "latency_ms": 13.729351999936625,
+      "fps": 72.83664953776523
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.35974932454570163,
+      "pedestrian": 0.15038210068873248
+    }
+  },
+  "MGD-only": {
+    "summary": {
+      "model": "MGD-only",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\MGD-only\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590230,
+      "trainable_params": 0,
+      "weight_size_mb": 10.327834129333496,
+      "flops_g": null,
+      "precision": 0.7492784508777559,
+      "recall": 0.3708931419457735,
+      "map50": 0.4299651272851187,
+      "map50_95": 0.24269047931259205,
+      "fitness": 0.26141794410984476,
+      "speed_preprocess_ms": 0.11991024017333984,
+      "speed_inference_ms": 1.5999937057495117,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.5800724029541016,
+      "benchmark_images": 50,
+      "latency_ms": 14.592526000342332,
+      "fps": 68.52823150539808
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.34217778326963105,
+      "pedestrian": 0.14320317535555305
+    }
+  },
+  "student+PPSA": {
+    "summary": {
+      "model": "student+PPSA",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\student+PPSA\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2615318,
+      "trainable_params": 0,
+      "weight_size_mb": 10.443632125854492,
+      "flops_g": null,
+      "precision": 0.6958236052467586,
+      "recall": 0.2192885737363855,
+      "map50": 0.2515750345509855,
+      "map50_95": 0.12593741617776705,
+      "fitness": 0.1385011780150889,
+      "speed_preprocess_ms": 0.12005329132080078,
+      "speed_inference_ms": 1.937723159790039,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.9317207336425781,
+      "benchmark_images": 50,
+      "latency_ms": 13.60077999997884,
+      "fps": 73.52519487864342
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.14896941312771345,
+      "pedestrian": 0.10290541922782057
+    }
+  },
+  "student+CA": {
+    "summary": {
+      "model": "student+CA",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\student+CA\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2603614,
+      "trainable_params": 0,
+      "weight_size_mb": 10.402664184570312,
+      "flops_g": null,
+      "precision": 0.7462976038288882,
+      "recall": 0.37735404634656156,
+      "map50": 0.44156653069543716,
+      "map50_95": 0.24728968596956719,
+      "fitness": 0.26671737044215416,
+      "speed_preprocess_ms": 0.13998985290527344,
+      "speed_inference_ms": 1.8364477157592773,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.6399774551391602,
+      "benchmark_images": 50,
+      "latency_ms": 14.04352999990806,
+      "fps": 71.20716799882557
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.34331540527319776,
+      "pedestrian": 0.15126396666593672
+    }
+  },
+  "student+EMA": {
+    "summary": {
+      "model": "student+EMA",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\student+EMA\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2605846,
+      "trainable_params": 0,
+      "weight_size_mb": 10.404596328735352,
+      "flops_g": null,
+      "precision": 0.7438645752164841,
+      "recall": 0.3655487005261199,
+      "map50": 0.4356808887941037,
+      "map50_95": 0.24412388510102828,
+      "fitness": 0.2632795854703358,
+      "speed_preprocess_ms": 0.13996124267578125,
+      "speed_inference_ms": 2.3049116134643555,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.5521345138549805,
+      "benchmark_images": 50,
+      "latency_ms": 14.286383999860846,
+      "fps": 69.996718554516
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.3391642194958965,
+      "pedestrian": 0.14908355070616
+    }
+  },
+  "student+ECA": {
+    "summary": {
+      "model": "student+ECA",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\student+ECA\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590239,
+      "trainable_params": 0,
+      "weight_size_mb": 10.3323392868042,
+      "flops_g": null,
+      "precision": 0.7462470988267924,
+      "recall": 0.358160552897395,
+      "map50": 0.43117737479842255,
+      "map50_95": 0.24067004813170093,
+      "fitness": 0.2597207807983731,
+      "speed_preprocess_ms": 0.11996746063232422,
+      "speed_inference_ms": 1.8199825286865234,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.5400466918945312,
+      "benchmark_images": 50,
+      "latency_ms": 13.54462799965404,
+      "fps": 73.83000847461756
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.33636898016529476,
+      "pedestrian": 0.14497111609810703
+    }
+  },
+  "student+SimAM": {
+    "summary": {
+      "model": "student+SimAM",
+      "weights": "D:\\Projects\\CarDetector\\runs\\detect\\student+SimAM\\weights\\best.pt",
+      "split": "val",
+      "imgsz": 640,
+      "batch": 32,
+      "params": 2590230,
+      "trainable_params": 0,
+      "weight_size_mb": 10.328322410583496,
+      "flops_g": null,
+      "precision": 0.6954225662169047,
+      "recall": 0.37078681552365766,
+      "map50": 0.42591526412067254,
+      "map50_95": 0.24328836552730554,
+      "fitness": 0.26155105538664225,
+      "speed_preprocess_ms": 0.11474609375,
+      "speed_inference_ms": 2.280092239379883,
+      "speed_loss_ms": 0.0,
+      "speed_postprocess_ms": 0.7122421264648438,
+      "benchmark_images": 50,
+      "latency_ms": 13.676859999541193,
+      "fps": 73.1161977261993
+    },
+    "per_class_map50_95": {
+      "vehicle": 0.3415244827340049,
+      "pedestrian": 0.1450522483206062
+    }
+  }
+}

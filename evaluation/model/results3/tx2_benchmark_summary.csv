@@ -1,0 +1,13 @@
+model,weights,device,imgsz,params,weight_size_mb,benchmark_images,timed_inferences,total_time_s,latency_ms,fps
+MGD-only,/home/nvidia/Desktop/model/weights_torchscript/MGD-only-best.torchscript.pt,cpu,640,2582542,10.374756813049316,50,150,315.75221395492554,2105.0147596995034,0.4750560514562628
+YOLOv11n,/home/nvidia/Desktop/model/weights_torchscript/YOLOv11n-best.torchscript.pt,cpu,640,2582542,10.389302253723145,50,150,319.8679962158203,2132.4533081054688,0.4689434447164651
+student_CA,/home/nvidia/Desktop/model/weights_torchscript/student_CA-best.torchscript.pt,cpu,640,2595926,10.470414161682129,50,150,319.2256209850311,2128.170806566874,0.4698870959578576
+student_ECA,/home/nvidia/Desktop/model/weights_torchscript/student_ECA-best.torchscript.pt,cpu,640,2582551,10.4036226272583,50,150,319.26609086990356,2128.440605799357,0.469827533488744
+student_EMA,/home/nvidia/Desktop/model/weights_torchscript/student_EMA-best.torchscript.pt,cpu,640,2598158,10.477928161621094,50,150,319.2437343597412,2128.291562398275,0.46986043532172145
+student_SimAM,/home/nvidia/Desktop/model/weights_torchscript/student_SimAM-best.torchscript.pt,cpu,640,2582542,10.399383544921875,50,150,320.922621011734,2139.4841400782266,0.4674023897945028
+MGD-only,/home/nvidia/Desktop/model/weights_torchscript/MGD-only-best.torchscript.pt,cuda:0,640,2582542,10.374756813049316,50,150,6.0424909591674805,40.28327306111654,24.824199326674147
+YOLOv11n,/home/nvidia/Desktop/model/weights_torchscript/YOLOv11n-best.torchscript.pt,cuda:0,640,2582542,10.389302253723145,50,150,6.043625116348267,40.29083410898844,24.81954077433485
+student_CA,/home/nvidia/Desktop/model/weights_torchscript/student_CA-best.torchscript.pt,cuda:0,640,2595926,10.470414161682129,50,150,6.049108266830444,40.32738844553629,24.797043362987385
+student_ECA,/home/nvidia/Desktop/model/weights_torchscript/student_ECA-best.torchscript.pt,cuda:0,640,2582551,10.4036226272583,50,150,6.039610147476196,40.26406764984131,24.836040131279216
+student_EMA,/home/nvidia/Desktop/model/weights_torchscript/student_EMA-best.torchscript.pt,cuda:0,640,2598158,10.477928161621094,50,150,6.041940927505493,40.27960618336996,24.82645921232629
+student_SimAM,/home/nvidia/Desktop/model/weights_torchscript/student_SimAM-best.torchscript.pt,cuda:0,640,2582542,10.399383544921875,50,150,6.0438408851623535,40.29227256774902,24.818654701557485

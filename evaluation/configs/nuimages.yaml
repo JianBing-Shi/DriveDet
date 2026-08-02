@@ -1,0 +1,6 @@
+path: D:/Projects/DriveDet/data/nuImages-v1.0-mini
+train: images/train
+val: images/val
+test: images/val
+nc: 2
+names: [vehicle, pedestrian]

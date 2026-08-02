@@ -1,0 +1,13 @@
+最新检测模型重新评估结果,,,,,,,,
+评估日期,2026-08-03,,,,,,,
+检测数据集,BDD100K val (9922 images),,,,,,,
+Detecting,precision,recall,map50,map50_95,speed_inference_ms,fps,metric_protocol,checkpoint
+RT-DETR,76.52%,59.25%,68.26%,36.36%,18.3ms,54.64,Ultralytics val,D:/Projects/DriveDet/runs/rt_detr/bdd100k_finetune/weights/best.pt
+YOLO-World,80.29%,63.70%,72.33%,41.98%,2.8ms,357.14,Ultralytics val,D:/Projects/DriveDet/runs/yolo_world/bdd100k_finetune/weights/best.pt
+D-FINE,,54.98%,77.32%,44.64%,,,COCOeval best epoch 28; recall is AR100,D:/Projects/DriveDet/runs/d_fine/bdd100k_finetune/best_stg1.pth
+,,,,,,,,
+跟踪数据集,nuScenes-v1.0-mini val,,,,,,,
+Model,Tracking,MOTA,IDF1,IDSW,HOTA,Spends,fps,status
+RT-DETR,ByteTrack,,,,,,,pending common-protocol evaluation
+YOLO-World,ByteTrack,,,,,,,pending common-protocol evaluation
+D-FINE,ByteTrack,,,,,,,pending D-FINE inference adapter and common-protocol evaluation

@@ -1,0 +1,172 @@
+{
+  "environment": {
+    "platform": "Linux-4.9.337-tegra-aarch64-with-Ubuntu-18.04-bionic",
+    "python": "3.6.9 (default, Mar 10 2023, 16:46:00)  [GCC 8.4.0]",
+    "torch": "1.10.0",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA Tegra X2"
+  },
+  "image_source": "/home/nvidia/Desktop/model/data/nuImages-v1.0-mini/images/val",
+  "devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "models": [
+    {
+      "model": "MGD-only",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/MGD-only-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.374756813049316,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 318.3528108596802,
+      "latency_ms": 2122.3520723978677,
+      "fps": 0.4711753591712914
+    },
+    {
+      "model": "YOLOv11n",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/YOLOv11n-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.389302253723145,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 325.6154787540436,
+      "latency_ms": 2170.7698583602905,
+      "fps": 0.4606660610053608
+    },
+    {
+      "model": "student_CA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_CA-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2595926,
+      "weight_size_mb": 10.470414161682129,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 315.7069671154022,
+      "latency_ms": 2104.7131141026816,
+      "fps": 0.47512413606371134
+    },
+    {
+      "model": "student_ECA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_ECA-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2582551,
+      "weight_size_mb": 10.4036226272583,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 318.24426651000977,
+      "latency_ms": 2121.628443400065,
+      "fps": 0.4713360641024527
+    },
+    {
+      "model": "student_EMA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_EMA-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2598158,
+      "weight_size_mb": 10.477928161621094,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 319.08597445487976,
+      "latency_ms": 2127.2398296991983,
+      "fps": 0.47009273991518136
+    },
+    {
+      "model": "student_SimAM",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_SimAM-best.torchscript.pt",
+      "device": "cpu",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.399383544921875,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 320.50522232055664,
+      "latency_ms": 2136.7014821370444,
+      "fps": 0.46801109483943426
+    },
+    {
+      "model": "MGD-only",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/MGD-only-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.374756813049316,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.081986904144287,
+      "latency_ms": 40.546579360961914,
+      "fps": 24.662992927161596
+    },
+    {
+      "model": "YOLOv11n",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/YOLOv11n-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.389302253723145,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.068955898284912,
+      "latency_ms": 40.45970598856608,
+      "fps": 24.715948264245917
+    },
+    {
+      "model": "student_CA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_CA-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2595926,
+      "weight_size_mb": 10.470414161682129,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.078400135040283,
+      "latency_ms": 40.52266756693522,
+      "fps": 24.67754617457508
+    },
+    {
+      "model": "student_ECA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_ECA-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2582551,
+      "weight_size_mb": 10.4036226272583,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.068458557128906,
+      "latency_ms": 40.456390380859375,
+      "fps": 24.717973862372
+    },
+    {
+      "model": "student_EMA",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_EMA-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2598158,
+      "weight_size_mb": 10.477928161621094,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.08905553817749,
+      "latency_ms": 40.59370358784994,
+      "fps": 24.634362268421082
+    },
+    {
+      "model": "student_SimAM",
+      "weights": "/home/nvidia/Desktop/model/weights_torchscript/student_SimAM-best.torchscript.pt",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "params": 2582542,
+      "weight_size_mb": 10.399383544921875,
+      "benchmark_images": 50,
+      "timed_inferences": 150,
+      "total_time_s": 6.074307203292847,
+      "latency_ms": 40.495381355285645,
+      "fps": 24.6941741633821
+    }
+  ]
+}

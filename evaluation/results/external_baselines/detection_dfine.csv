@@ -1,0 +1,4 @@
+﻿model,dataset,precision_f1_iou50,recall_f1_iou50,map50,map50_95,ar100,weights
+D-FINE,BDD100K,0.7816005551202894,0.68,0.773334971845215,0.4463165127412417,0.5498204778537403,D:\Projects\DriveDet\runs\d_fine\bdd100k_finetune\best_stg1.pth
+D-FINE,KITTI,0.7536615812011875,0.61,0.6976803825898035,0.37113371861480926,0.4994219701069502,D:\Projects\DriveDet\runs\d_fine\bdd100k_finetune\best_stg1.pth
+D-FINE,nuImages,0.7260887260887261,0.5,0.5850307632599993,0.34947677899845303,0.4648830409356727,D:\Projects\DriveDet\runs\d_fine\bdd100k_finetune\best_stg1.pth

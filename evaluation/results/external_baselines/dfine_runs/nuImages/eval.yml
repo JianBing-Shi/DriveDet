@@ -1,0 +1,14 @@
+__include__:
+- D:\Projects\DriveDet\3rdparty\third_party\D-FINE\configs\dfine\dfine_hgnetv2_l_coco.yml
+output_dir: D:\Projects\DriveDet\evaluation\results\external_baselines\dfine_runs\nuImages
+num_classes: 2
+remap_mscoco_category: false
+HGNetv2:
+  pretrained: false
+val_dataloader:
+  total_batch_size: 8
+  num_workers: 0
+  dataset:
+    img_folder: D:\Projects\DriveDet\data\nuImages-v1.0-mini\images\val
+    ann_file: D:\Projects\DriveDet\evaluation\results\external_baselines\dfine_runs\nuImages\instances_val.json
+    remap_mscoco_category: false

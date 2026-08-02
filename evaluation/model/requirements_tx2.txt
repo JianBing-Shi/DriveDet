@@ -1,0 +1,10 @@
+# Jetson TX2 / JetPack 4.x / Python 3.6 compatible Python-only helpers.
+# Do not install torch, torchvision, or opencv-python from PyPI on TX2.
+# Use NVIDIA Jetson PyTorch wheels and the JetPack/system OpenCV package instead.
+numpy<1.20
+pathlib2
+pyyaml<6
+pillow<9
+tqdm
+psutil
+requests

@@ -1,0 +1,9 @@
+# Ultralytics-compatible SORT settings.
+# SORT = Kalman prediction + IoU Hungarian assignment; no low-score association, GMC, or ReID.
+
+tracker_type: sort
+track_high_thresh: 0.25
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.3
+min_hits: 1
