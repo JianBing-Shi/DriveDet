@@ -1,14 +1,24 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
+from typing import Any
 
-SRC_ROOT = Path(__file__).resolve().parents[1]
-if str(SRC_ROOT) not in sys.path:
-    sys.path.insert(0, str(SRC_ROOT))
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-from common.dataset import resolve_data_yaml
+
+def resolve_data_yaml(data: str | Path | None = None) -> Path:
+    candidate = Path(data).expanduser() if data else PROJECT_ROOT / "data" / "bdd100k"
+    if not candidate.is_absolute():
+        candidate = PROJECT_ROOT / candidate
+    candidate = candidate.resolve()
+    if candidate.is_file():
+        return candidate
+    for name in ("data.yaml", "bdd100k.yaml", "dataset.yaml"):
+        yaml_path = candidate / name
+        if yaml_path.is_file():
+            return yaml_path
+    raise FileNotFoundError(f"No dataset YAML found under {candidate}.")
 
 
 def parse_args() -> argparse.Namespace:

@@ -1,0 +1,15 @@
+[submodule "3rdparty/reference_trackers/ByteTrack"]
+	path = 3rdparty/reference_trackers/ByteTrack
+	url = https://github.com/FoundationVision/ByteTrack.git
+
+[submodule "3rdparty/reference_trackers/deep_sort"]
+	path = 3rdparty/reference_trackers/deep_sort
+	url = https://github.com/nwojke/deep_sort.git
+
+[submodule "3rdparty/reference_trackers/sort"]
+	path = 3rdparty/reference_trackers/sort
+	url = https://github.com/abewley/sort.git
+
+[submodule "3rdparty/third_party/D-FINE"]
+	path = 3rdparty/third_party/D-FINE
+	url = https://github.com/Peterande/D-FINE.git

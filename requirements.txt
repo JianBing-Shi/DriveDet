@@ -5,4 +5,5 @@ ray==2.44.1
 numpy<2.0.0
 opencv-python-headless
 psutil
-PyYAML
+PyYAML>=6.0
+Pillow>=10.0

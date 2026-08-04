@@ -12,9 +12,6 @@ PROJECT_ROOT = SRC_ROOT.parent
 if str(SRC_ROOT) not in sys.path:
     sys.path.insert(0, str(SRC_ROOT))
 
-from common.dataset import class_names, load_data_yaml
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Supervised D-FINE fine-tuning on BDD100K.")
     parser.add_argument("--data", default=None, help="Dataset YAML or directory (default: data/bdd100K).")
@@ -33,6 +30,39 @@ def parse_args() -> argparse.Namespace:
 def absolute_path(value: str | Path, base: Path) -> Path:
     path = Path(value).expanduser()
     return path.resolve() if path.is_absolute() else (base / path).resolve()
+
+
+def resolve_data_yaml(data: str | Path | None = None) -> Path:
+    candidate = absolute_path(data or PROJECT_ROOT / "data" / "bdd100k", PROJECT_ROOT)
+    if candidate.is_file():
+        return candidate
+    for name in ("data.yaml", "bdd100k.yaml", "dataset.yaml"):
+        yaml_path = candidate / name
+        if yaml_path.is_file():
+            return yaml_path
+    raise FileNotFoundError(f"No dataset YAML found under {candidate}.")
+
+
+def load_data_yaml(data: str | Path | None = None) -> tuple[Path, dict[str, Any]]:
+    try:
+        import yaml
+    except ImportError as error:
+        raise RuntimeError("PyYAML is required: pip install PyYAML") from error
+    yaml_path = resolve_data_yaml(data)
+    with yaml_path.open("r", encoding="utf-8") as stream:
+        config = yaml.safe_load(stream) or {}
+    if "train" not in config or "val" not in config:
+        raise ValueError(f"Dataset YAML must define train and val: {yaml_path}")
+    return yaml_path, config
+
+
+def class_names(config: dict[str, Any]) -> list[str]:
+    names = config.get("names")
+    if isinstance(names, dict):
+        return [str(names[index]) for index in sorted(names, key=lambda value: int(value))]
+    if isinstance(names, list):
+        return [str(name) for name in names]
+    raise ValueError("Dataset YAML must contain a list or integer-keyed mapping named 'names'.")
 
 
 def split_image_dir(yaml_path: Path, config: dict[str, Any], split: str) -> Path:

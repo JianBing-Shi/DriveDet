@@ -139,11 +139,22 @@ $RECYCLE.BIN/
 venv
 .venv
 
+*.pt
+*.csv
+*.json
 data/*
 codex_generated/*
 paper/*
 paper_zh/*
 runs/*
+src/d_fine/*
+src/rt_detr/*
+src/yolo_world/*
 tools/*
 tmp/*
-3rdparty/*
+evaluation/edge device evaluation/data/*
+evaluation/edge device evaluation/results1/*
+evaluation/edge device evaluation/results2/*
+evaluation/edge device evaluation/results3/*
+evaluation/edge device evaluation/weights_torchscript/*
+evaluation/results/*

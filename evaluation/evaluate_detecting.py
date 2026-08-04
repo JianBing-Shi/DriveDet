@@ -33,6 +33,10 @@ DEFAULT_MODELS = [
     ("student+SimAM", ROOT / "runs/detect/student+SimAM/weights/best.pt"),
 ]
 
+YOLOV8N_CHECKPOINT = ROOT / "runs/detect/yolov8n_bdd100k/weights/best.pt"
+if YOLOV8N_CHECKPOINT.is_file():
+    DEFAULT_MODELS.append(("YOLOv8n", YOLOV8N_CHECKPOINT))
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description=(
