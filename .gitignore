@@ -152,9 +152,10 @@ src/rt_detr/
 src/yolo_world/
 tools/
 tmp/
+evaluation/.ultralytics
 evaluation/edge device evaluation/data/
 evaluation/edge device evaluation/results1/
 evaluation/edge device evaluation/results2/
 evaluation/edge device evaluation/results3/
 evaluation/edge device evaluation/weights_torchscript/
-evaluation/results/
+evaluation/results/  
