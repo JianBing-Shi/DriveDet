@@ -1,8 +1,16 @@
 ﻿import argparse
+"""Evaluate detector accuracy, complexity, and inference speed.
+
+The paper-facing summary contains Precision, Recall, mAP50, mAP50--95,
+parameters, FLOPs, model size, latency, and FPS. Per-class AP is retained in
+the accompanying JSON file.
+"""
+
 import csv
 import json
 import os
 import sys
+import multiprocessing
 import time
 from pathlib import Path
 
@@ -16,8 +24,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
-
-from src.ultralytics import YOLO
 
 DATA_PATH = ROOT / "data/nuImages-v1.0-mini/data.yaml"
 OUTPUT_DIR = ROOT / "evaluation/results/Detecting"
@@ -53,6 +59,13 @@ def parse_args():
     parser.add_argument("--no-benchmark", action="store_true", help="Disable latency/FPS profiling and report accuracy metrics only.")
     parser.add_argument("--warmup", type=int, default=10, help="Warm-up inference iterations excluded from timing statistics.")
     parser.add_argument("--benchmark-images", type=int, default=200, help="Maximum number of images sampled for latency/FPS profiling.")
+    parser.add_argument("--data", default=str(DATA_PATH), help="Dataset YAML used for validation.")
+    parser.add_argument(
+        "--ultralytics-root",
+        default=None,
+        help="Optional local Ultralytics repository root. Required for checkpoints unsupported by src.ultralytics, such as YOLO26.",
+    )
+    parser.add_argument("--output-dir", default=str(OUTPUT_DIR), help="Directory for CSV/JSON evaluation outputs.")
     return parser.parse_args()
 
 
@@ -77,6 +90,26 @@ def resolve_model_inputs(args):
     if names and len(names) != len(weights):
         raise ValueError("--names length must match --weights length.")
     return names, weights
+
+
+def load_model(weight_path, ultralytics_root=None):
+    """Load through either the project fork or an explicitly selected local Ultralytics checkout."""
+    if ultralytics_root:
+        local_root = Path(ultralytics_root).resolve()
+        if not (local_root / "ultralytics").is_dir():
+            raise FileNotFoundError(f"Ultralytics package directory not found: {local_root}")
+        os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "evaluation" / ".ultralytics"))
+        sys.path.insert(0, str(local_root))
+        for module_name in list(sys.modules):
+            if module_name == "ultralytics" or module_name.startswith("ultralytics."):
+                del sys.modules[module_name]
+        from ultralytics import YOLO
+
+        return YOLO(str(weight_path))
+
+    from src.ultralytics import YOLO
+
+    return YOLO(str(weight_path))
 
 
 def load_dataset_yaml(data_path):
@@ -212,10 +245,13 @@ def write_csv(path, rows):
 
 
 def main():
+    multiprocessing.freeze_support()
     args = parse_args()
     names, weights = resolve_model_inputs(args)
     runtime_device = select_runtime_device(args.device)
-    benchmark_images = resolve_split_images(DATA_PATH, args.split) if not args.no_benchmark else []
+    data_path = Path(args.data).resolve()
+    output_dir = Path(args.output_dir).resolve()
+    benchmark_images = resolve_split_images(data_path, args.split) if not args.no_benchmark else []
     summary_rows = []
     detail = {}
 
@@ -224,11 +260,11 @@ def main():
         model_name = names[index] if names else weight_path.parents[1].name
         print(f"[Eval] {model_name}: {weight_path}")
 
-        model = YOLO(str(weight_path))
+        model = load_model(weight_path, args.ultralytics_root)
         stats = get_model_stats(model, weight_path, args.imgsz)
 
         val_kwargs = {
-            "data": str(DATA_PATH),
+            "data": str(data_path),
             "split": args.split,
             "imgsz": args.imgsz,
             "batch": args.batch,
@@ -236,7 +272,7 @@ def main():
             "workers": 0,
             "verbose": False,
             "plots": False,
-            "project": str(OUTPUT_DIR / "ultralytics_val"),
+            "project": str(output_dir / "ultralytics_val"),
             "name": model_name,
             "exist_ok": True,
         }
@@ -265,10 +301,10 @@ def main():
         summary_rows.append(row)
         detail[model_name] = {"summary": row, "per_class_map50_95": per_class}
 
-    csv_path = OUTPUT_DIR / "detection_summary.csv"
-    json_path = OUTPUT_DIR / "detection_detail.json"
+    csv_path = output_dir / "detection_summary.csv"
+    json_path = output_dir / "detection_detail.json"
     write_csv(csv_path, summary_rows)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(detail, f, indent=2, ensure_ascii=False)
 

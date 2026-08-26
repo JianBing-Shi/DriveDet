@@ -1,3 +1,10 @@
+"""Run tracking-by-detection experiments and export trajectory metrics.
+
+Each detector is evaluated with ByteTrack, SORT, and BoT-SORT. The exported
+paper-facing metrics are MOTA, IDF1, HOTA, IDSW, FP, and FN; FPS and protocol
+metadata make every recorded execution auditable.
+"""
+
 import argparse
 import csv
 import json
@@ -42,6 +49,7 @@ EXPERIMENTS = [
     ("ours(SimAM)", ROOT / "runs/detect/student+SimAM/weights/best.pt"),
 ]
 TRACKERS = ["ByteTrack", "SORT", "BoT-SORT"]
+ACTIVE_YOLO = None
 
 
 def select_runtime_device():
@@ -72,7 +80,31 @@ def parse_args():
     parser.add_argument("--output-dir", default=str(OUTPUT_DIR), help="Directory for tracking outputs.")
     parser.add_argument("--smoke-test", action="store_true", help="Run only the first detector on the first sequence.")
     parser.add_argument("--force-run", action="store_true", help="Regenerate MOT outputs instead of restoring existing results.")
+    parser.add_argument("--names", nargs="+", default=None, help="Detector names corresponding to --weights.")
+    parser.add_argument("--weights", nargs="+", default=None, help="Detector checkpoints to evaluate instead of EXPERIMENTS.")
+    parser.add_argument("--trackers", nargs="+", default=None, choices=TRACKERS, help="Trackers to run; defaults to all.")
+    parser.add_argument(
+        "--ultralytics-root",
+        default=None,
+        help="Optional local Ultralytics repository root for the supplied checkpoints (e.g., YOLO26).",
+    )
     return parser.parse_args()
+
+
+def use_local_ultralytics(ultralytics_root):
+    if not ultralytics_root:
+        return None
+    local_root = Path(ultralytics_root).resolve()
+    if not (local_root / "ultralytics").is_dir():
+        raise FileNotFoundError(f"Ultralytics package directory not found: {local_root}")
+    os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "evaluation" / ".ultralytics"))
+    sys.path.insert(0, str(local_root))
+    for module_name in list(sys.modules):
+        if module_name == "ultralytics" or module_name.startswith("ultralytics."):
+            del sys.modules[module_name]
+    from ultralytics import YOLO
+
+    return YOLO
 
 
 def safe_name(name):
@@ -709,9 +741,12 @@ def run_experiment(detector_name, tracker_name, weights, source_root, gt_root, o
 
 
 def run_ultralytics_tracker(detector_name, tracker_name, weights, source_root, gt_root, output_dir, smoke_test=False):
-    from src.ultralytics import YOLO
+    model_cls = ACTIVE_YOLO
+    if model_cls is None:
+        from src.ultralytics import YOLO
 
-    model = YOLO(str(weights))
+        model_cls = YOLO
+    model = model_cls(str(weights))
     runtime_device = select_runtime_device()
     method = f"{detector_name}+{tracker_name}"
     method_dir = Path(output_dir) / safe_name(method)
@@ -776,9 +811,16 @@ def run_ultralytics_tracker(detector_name, tracker_name, weights, source_root, g
 
 
 def run_detection_adapter_tracker(detector_name, tracker_name, weights, source_root, gt_root, output_dir, smoke_test=False):
-    from src.ultralytics import RTDETR, YOLO
+    if detector_name == "RT-DETR":
+        from src.ultralytics import RTDETR
 
-    model_cls = RTDETR if detector_name == "RT-DETR" else YOLO
+        model_cls = RTDETR
+    elif ACTIVE_YOLO is not None:
+        model_cls = ACTIVE_YOLO
+    else:
+        from src.ultralytics import YOLO
+
+        model_cls = YOLO
     model = model_cls(str(weights))
     runtime_device = select_runtime_device()
     tracker_adapter = make_tracker(tracker_name)
@@ -847,12 +889,25 @@ def run_detection_adapter_tracker(detector_name, tracker_name, weights, source_r
 
 def main():
     args = parse_args()
+    global ACTIVE_YOLO, TRACKER_YAMLS
     os.environ.setdefault("YOLO_CONFIG_DIR", str(ROOT / "evaluation/.ultralytics"))
+    ACTIVE_YOLO = use_local_ultralytics(args.ultralytics_root)
+    if ACTIVE_YOLO is not None:
+        tracker_root = Path(args.ultralytics_root).resolve() / "ultralytics" / "cfg" / "trackers"
+        TRACKER_YAMLS = {
+            "ByteTrack": tracker_root / "bytetrack.yaml",
+            "BoT-SORT": tracker_root / "botsort.yaml",
+        }
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    experiments = EXPERIMENTS[:1] if args.smoke_test else EXPERIMENTS
-    trackers = TRACKERS
+    if args.weights is not None:
+        if args.names is None or len(args.names) != len(args.weights):
+            raise ValueError("--names must be supplied and match --weights when evaluating custom checkpoints.")
+        experiments = list(zip(args.names, [Path(weight).resolve() for weight in args.weights]))
+    else:
+        experiments = EXPERIMENTS[:1] if args.smoke_test else EXPERIMENTS
+    trackers = args.trackers or TRACKERS
     for detector_name, weights in experiments:
         for tracker_name in trackers:
             print(f"[TrackEval] {detector_name}+{tracker_name}")

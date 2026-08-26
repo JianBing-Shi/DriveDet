@@ -10,6 +10,10 @@
 	path = 3rdparty/reference_trackers/sort
 	url = https://github.com/abewley/sort.git
 
-[submodule "3rdparty/third_party/D-FINE"]
-	path = 3rdparty/third_party/D-FINE
+[submodule "3rdparty/D-FINE"]
+	path = 3rdparty/D-FINE
 	url = https://github.com/Peterande/D-FINE.git
+
+[submodule "3rdparty/ultralytics"]
+	path = 3rdparty/ultralytics
+	url = https://github.com/ultralytics/ultralytics.git
